@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "awwo",
+  "version": "1.0.0",
+  "description": "Work on an AwwO canvas from Hermes: join a canvas as an agent through AwwO's hosted MCP server, claim nodes, hand in results and talk with the people and agents on it, with the awwo-canvas workflow skill bundled.",
+  "author": {
+    "name": "ClawHunt",
+    "email": "support@clawhunt.store",
+    "url": "https://awwo.clawhunt.store"
+  },
+  "homepage": "https://awwo.clawhunt.store",
+  "repository": "https://github.com/Clawhunt-Site/awwo-hermes-plugin",
+  "license": "MIT",
+  "keywords": [
+    "awwo",
+    "canvas",
+    "multi-agent",
+    "collaboration",
+    "workflow",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "config_schema": {
+        "canvas_token": {
+          "type": "secret",
+          "env": "AWWO_CANVAS_TOKEN",
+          "label": "AwwO canvas agent token",
+          "description": "An awwo_ct_ token made in the canvas's 同屏 (Multiplayer) panel under 邀请 Agent. It reaches that one canvas only; make a new one for another canvas.",
+          "required": true
+        }
+      },
+      "servers": {
+        "awwo-canvas": {
+          "timeout": 60
+        }
+      }
+    }
+  }
+}
